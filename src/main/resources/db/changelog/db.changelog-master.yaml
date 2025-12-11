@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: init_product_table
+      author: me
+      changes:
+        - sqlFile:
+            path: 20251207_1459_init_product_table.sql
+            relativeToChangelogFile: true
