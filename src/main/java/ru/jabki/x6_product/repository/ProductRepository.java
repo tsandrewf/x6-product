@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import ru.jabki.x6_product.exception.BadRequestException;
 import ru.jabki.x6_product.model.Product;
 
-import java.util.HashMap;
-import java.util.Set;
+import java.util.*;
 
 @Repository
 @AllArgsConstructor
@@ -32,6 +31,12 @@ public class ProductRepository {
             SELECT *
             FROM x6_product.product
             WHERE id = :id
+            """;
+
+    private static final String GET_BY_IDS = """
+            SELECT *
+            FROM x6_product.product
+            WHERE id IN (:ids)
             """;
 
     private final ProductMapper productMapper;
@@ -74,17 +79,12 @@ public class ProductRepository {
             return null;
         }
 
-        HashMap<Long, Boolean> idsExist = new HashMap<Long, Boolean>();
+        HashMap<Long, Boolean> idsExist = new HashMap<>();
+        List<Long> productIds = jdbcTemplate.query(GET_BY_IDS, new MapSqlParameterSource("ids", ids), productMapper).stream().map(Product::getId).toList();
         for (Long id : ids) {
-            boolean isExists;
-            try {
-                getById(id);
-                isExists = true;
-            } catch (BadRequestException e) {
-                isExists = false;
-            }
-            idsExist.put(id, isExists);
+            idsExist.put(id, productIds.contains(id));
         }
+
         return idsExist;
     }
 

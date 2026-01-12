@@ -1,10 +1,14 @@
 package ru.jabki.x6_product.configuration;
 
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 
 import java.time.Duration;
 
+@EnableCaching
+@Configuration
 public class RedisConfiguration {
 
     @Bean
@@ -12,4 +16,5 @@ public class RedisConfiguration {
         return RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(Duration.ofMinutes(60))
                 .disableCachingNullValues();
-    }}
+    }
+}

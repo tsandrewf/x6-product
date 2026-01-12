@@ -30,7 +30,7 @@ public class ProductController {
         return productService.getById(id);
     }
 
-    @GetMapping("exist/{id}")
+    @PostMapping("exist/{id}")
     @Operation(summary = "Проверить существуют ли продукты по списку id")
     public HashMap<Long, Boolean> exist(@PathVariable("id") Set<Long> ids) {
         return productService.exist(ids);

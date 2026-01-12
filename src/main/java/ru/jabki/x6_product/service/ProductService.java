@@ -38,7 +38,7 @@ public class ProductService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    @CachePut(value = "product", key = "#user.id()")
+    @CachePut(value = "product", key = "#product.id()")
     public Product update(final Product product) {
         validate(product);
         final Product existProduct = getById(product.getId());
@@ -71,19 +71,19 @@ public class ProductService {
             throw new ProductException("Цена продукта должна быть больше нуля");
         }
 
-        if (product.getLength() <= 0) {
+        if (product.getLength() != null && product.getLength() <= 0) {
             throw new ProductException("Длина продукта должна быть больше нуля");
         }
 
-        if (product.getWidth() <= 0) {
+        if (product.getWidth() != null && product.getWidth() <= 0) {
             throw new ProductException("Ширина продукта должна быть больше нуля");
         }
 
-        if (product.getHeight() <= 0) {
+        if (product.getHeight() != null && product.getHeight() <= 0) {
             throw new ProductException("Высота продукта должна быть больше нуля");
         }
 
-        if (product.getWeight() <= 0) {
+        if (product.getWeight() != null && product.getWeight() <= 0) {
             throw new ProductException("Вес продукта должен быть больше нуля");
         }
     }
